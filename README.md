@@ -114,7 +114,7 @@ $ O_{exam3} $ и $ O_{exam4} $ - оценки за экзамен соответ
 
 | Дата | Лекция | Домашка |
 |---|---|---|
-| 11.01 | Введение в глубинное обучение. Обучение нейросетей. Алгоритм обратного распространения ошибки. | mlp, 🎁 autograd-mlp |
+| 11.01 | Введение в глубинное обучение. Обучение нейросетей. Алгоритм обратного распространения ошибки. [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) | mlp, 🎁 autograd-mlp |
 | 18.01 | Функции активации. Задачи и функции потерь. Инициализация весов. Lottery Ticket Hypothesis | weight-init, activations |
 | 25.01 | Оптимизация. SGD, Adam, Muon. Регуляризация: dropout, weight decay | dropout, optimization, 🎁 muon |
 | 01.02 | Сверточные сети. | pytorch-basics, batchnorm |
