@@ -250,3 +250,5 @@ def train(model: nn.Module,
 - Do not run `./seminars/rm_widgets.sh` manually: it is executed automatically.
 - No trailing spaces.
 - First Cell must be Heading 1 title of seminar (# MLP)
+- Manim scenes: computation graphs go bottom-to-top (inputs at the bottom, outputs at the top), laid out left-to-right. This is the standard for all scenes in this course.
+- After any change to a Manim scene, render it and send the video to Telegram for review.
