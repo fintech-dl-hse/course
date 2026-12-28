@@ -22,3 +22,15 @@ seminars/05_cv/dog_bike_car.jpg
 .claude/CLAUDE.md
 .cursor/skills/omc-reference
 .omc/
+
+# Manim / эксперименты
+custom_config.yml
+custom_config_backup.yml
+build
+media
+wandb
+.cache
+*.pth
+runs
+tmp
+.claude/CLAUDE.md
