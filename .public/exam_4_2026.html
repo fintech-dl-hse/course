@@ -152,8 +152,7 @@
 
         .question-list li { position: relative; padding-left: 2.6rem; }
 
-        .question-list li::before {
-            content: "!";
+        .old-mark {
             position: absolute;
             left: 0.75rem;
             top: 50%;
@@ -167,7 +166,40 @@
             font-size: 1rem;
             line-height: 1.4rem;
             text-align: center;
+            cursor: help;
         }
+
+        .old-mark .tip {
+            display: none;
+            position: absolute;
+            left: 50%;
+            bottom: calc(100% + 0.5rem);
+            transform: translateX(-50%);
+            width: max-content;
+            max-width: 16rem;
+            background: #b42318;
+            color: #fff;
+            font-weight: 500;
+            font-size: 0.85rem;
+            line-height: 1.45;
+            text-align: left;
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            z-index: 20;
+        }
+
+        .old-mark .tip::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #b42318;
+        }
+
+        .old-mark:hover .tip,
+        .old-mark:focus .tip { display: block; }
     </style>
 </head>
 <body>
@@ -199,7 +231,8 @@
             .then(data => {
                 const list = document.getElementById('questionList');
                 list.innerHTML = data.map(q =>
-                    `<li><span class="num">${q.id}.</span>${q.text}</li>`
+                    `<li><span class="old-mark" tabindex="0">!<span class="tip">Это вопрос прошлого года, 2026 года. Вопросы 2027 года могут отличаться и пока не финализированы.</span></span>`
+                    + `<span class="num">${q.id}.</span>${q.text}</li>`
                 ).join('');
             });
     </script>
