@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Рандомизатор билетов — Экзамен 3</title>
+    <title>Рандомизатор билетов — Экзамен 3 2026</title>
     <style>
         :root {
             --bg: #f5f6f8;
@@ -280,16 +280,54 @@
             border: 1.5px solid var(--green-border);
             cursor: default;
         }
+
+        /* Вопросы прошлого года: предупреждение и вертикальная надпись сбоку */
+        .year-warning {
+            background: #fef3f2;
+            border: 2px solid #d92d20;
+            border-left-width: 8px;
+            border-radius: var(--radius);
+            color: #b42318;
+            padding: 1rem 1.25rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        .year-warning a { color: #b42318; }
+
+        .year-ribbon {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            writing-mode: vertical-rl;
+            background: #d92d20;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 1rem 0.35rem;
+            border-radius: 0 8px 8px 0;
+            user-select: none;
+        }
+
+        @media (max-width: 820px) {
+            .year-ribbon { display: none; }
+        }
     </style>
 </head>
 <body>
+    <div class="year-ribbon">Вопросы 2026 года</div>
     <div class="container">
-        <a href="exam_3.html" class="back-link">&larr; Список вопросов</a>
+        <a href="exam_3_2026.html" class="back-link">&larr; Список вопросов</a>
 
         <header>
-            <h1>Рандомизатор билетов</h1>
-            <p>Экзамен за 3 модуль по курсу «Глубокое обучение»</p>
+            <h1>Рандомизатор билетов — 2026</h1>
+            <p>Экзамен за 3 модуль по курсу «Глубокое обучение», вопросы 2026 года</p>
         </header>
+
+        <div class="year-warning">&#10071; Это вопросы прошлого года, 2026 года. Вопросы 2027 года могут отличаться и пока не финализированы.</div>
 
         <div class="randomizer">
             <button class="randomizer-btn" id="randomizeBtn">Получить билет</button>
@@ -371,7 +409,7 @@
             </div>
 
             <p class="hint">
-                <a href="exam_3.html">Посмотреть полный список вопросов</a>
+                <a href="exam_3_2026.html">Посмотреть полный список вопросов</a>
             </p>
         </div>
     </div>
@@ -383,7 +421,7 @@
         const randomizeBtn = document.getElementById('randomizeBtn');
         const confirmBtn = document.getElementById('confirmBtn');
 
-        fetch('exam3_questions.json')
+        fetch('exam3_2026_questions.json')
             .then(r => r.json())
             .then(data => { questions = data; });
 

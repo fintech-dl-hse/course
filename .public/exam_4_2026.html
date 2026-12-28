@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Экзамен 4 — Глубокое обучение</title>
+    <title>Экзамен 4 модуль 2026 (примеры вопросов) — Глубокое обучение</title>
     <style>
         :root {
             --bg: #f5f6f8;
@@ -114,16 +114,73 @@
         .randomizer-btn:hover { opacity: 0.9; text-decoration: none; }
         .randomizer-btn:active { transform: scale(0.97); }
 
+
+        /* Вопросы прошлого года: предупреждение и вертикальная надпись сбоку */
+        .year-warning {
+            background: #fef3f2;
+            border: 2px solid #d92d20;
+            border-left-width: 8px;
+            border-radius: var(--radius);
+            color: #b42318;
+            padding: 1rem 1.25rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        .year-warning a { color: #b42318; }
+
+        .year-ribbon {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            writing-mode: vertical-rl;
+            background: #d92d20;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 1rem 0.35rem;
+            border-radius: 0 8px 8px 0;
+            user-select: none;
+        }
+
+        @media (max-width: 820px) {
+            .year-ribbon { display: none; }
+        }
+
+        .question-list li { position: relative; padding-left: 2.6rem; }
+
+        .question-list li::before {
+            content: "!";
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.4rem;
+            height: 1.4rem;
+            border-radius: 50%;
+            background: #d92d20;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1rem;
+            line-height: 1.4rem;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
+    <div class="year-ribbon">Вопросы 2026 года</div>
     <div class="container">
         <a href="index.html" class="back-link">&larr; Назад</a>
 
         <header>
-            <h1>Экзамен 4 модуль</h1>
-            <p>Программа экзамена по курсу «Глубокое обучение»</p>
+            <h1>Экзамен 4 модуль — 2026</h1>
+            <p>Примеры экзаменационных вопросов по курсу «Глубокое обучение»</p>
         </header>
+
+        <div class="year-warning">&#10071; Это вопросы прошлого года, 2026 года. Вопросы 2027 года могут отличаться и пока не финализированы.</div>
 
         <section>
             <h2>Список вопросов</h2>
@@ -132,12 +189,12 @@
 
         <section>
             <h2>Рандомизатор билета</h2>
-            <a href="exam_4_randomizer.html" class="randomizer-btn">Открыть рандомизатор</a>
+            <a href="exam_4_2026_randomizer.html" class="randomizer-btn">Открыть рандомизатор</a>
         </section>
     </div>
 
     <script>
-        fetch('exam4_questions.json')
+        fetch('exam4_2026_questions.json')
             .then(r => r.json())
             .then(data => {
                 const list = document.getElementById('questionList');
